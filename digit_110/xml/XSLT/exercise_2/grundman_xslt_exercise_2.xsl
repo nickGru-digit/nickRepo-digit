@@ -38,22 +38,17 @@
    -->
     <xsl:template match="listOrg">
         <li>
-        <xsl:apply-templates select="child::head"/>
+        <xsl:apply-templates select="head"/>
             <ul>
                    <xsl:apply-templates select="org"/>
             </ul>
-            
         </li>
     </xsl:template>
     
     <xsl:template match="org">
         <li>
-            <xsl:value-of select="string-join(orgName,', ')"/>
+            <xsl:value-of select="normalize-space(string-join(orgName, ', '))"/>
         </li>    
-        
     </xsl:template>
-    
- 
- 
     
 </xsl:stylesheet>
